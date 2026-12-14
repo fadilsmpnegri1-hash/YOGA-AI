@@ -1,3 +1,4 @@
+
 name: Build YOGA AI APK
 
 on:
@@ -22,11 +23,13 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - uses: android-actions/setup-android@v3
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
 
       - name: Extract project
-        run: |
-          unzip YOGA_AI_starter.zip -d yoga-project
+        run: unzip YOGA_AI_starter.zip -d yoga-project
 
       - name: Build APK
         working-directory: yoga-project
@@ -36,3 +39,4 @@ jobs:
         with:
           name: YOGA-AI-APK
           path: yoga-project/app/build/outputs/apk/debug/app-debug.apk
+          
